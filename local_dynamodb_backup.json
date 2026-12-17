@@ -1,0 +1,42 @@
+{
+  "B875681A": {
+    "checkin_id": "B875681A",
+    "checkin_type": "JOURNEY",
+    "person_name": "Aarav",
+    "location_note": "NH-44Toll",
+    "location_recorded_at": "10:46 PM, 17 Dec",
+    "age_group": "Adult (13-59)",
+    "weather_summary": "",
+    "contact1_email": "friend1@gmail.com",
+    "contact2_email": "friend2@gmail.com",
+    "status": "ESCALATED_C1",
+    "created_at": "2026-12-17T22:46:44.151412",
+    "due_at": "2026-12-17T22:46:44.151412",
+    "escalated_c1_at": "2026-12-17T22:48:45.630362",
+    "claimed_by": "",
+    "audit_log": [
+      "[22:46:44] Check-in created (JOURNEY). Due at 10:46 PM.",
+      "[22:48:45] ALERT: Aarav missed check-in! Last location: NH-44Toll (10:46 PM, 17 Dec). Contact 1 (friend1@gmail.com) emailed."
+    ]
+  },
+  "A3113646": {
+    "checkin_id": "A3113646",
+    "checkin_type": "JOURNEY",
+    "person_name": "Aarav",
+    "location_note": "NH-44Toll",
+    "location_recorded_at": "10:47 PM, 17 Dec",
+    "age_group": "Adult (13-59)",
+    "weather_summary": "",
+    "contact1_email": "friend1@gmail.com",
+    "contact2_email": "friend2@gmail.com",
+    "status": "ESCALATED_C1",
+    "created_at": "2026-12-17T22:47:08.120093",
+    "due_at": "2026-12-17T22:47:08.120093",
+    "escalated_c1_at": "2026-12-17T22:47:56.874433",
+    "claimed_by": "",
+    "audit_log": [
+      "[22:47:08] Check-in created (JOURNEY). Due at 10:47 PM.",
+      "[22:47:56] ALERT: Aarav missed check-in! Last location: NH-44Toll (10:47 PM, 17 Dec). Contact 1 (friend1@gmail.com) emailed."
+    ]
+  }
+}
