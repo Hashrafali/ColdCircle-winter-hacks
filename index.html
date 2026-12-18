@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColdCircle — Pahunch Gaye? | Winter Safety &amp; Family Check-In</title>
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="brand-wrap">
+      <div class="brand" onclick="showScreen('scr-landing')">ColdCircle &mdash; <span>Pahunch Gaye?</span></div>
+      <div class="aws-dot" id="awsStatusDot">AWS Session Store</div>
+    </div>
+    <div class="main-nav">
+      <button class="nav-link active" id="nav-landing" onclick="showScreen('scr-landing')">Home</button>
+      <button class="nav-link" id="nav-start" onclick="showScreen('scr-start')">Start Winter Trip</button>
+      <button class="nav-link" id="nav-active" onclick="showScreen('scr-active')">Active Dashboard</button>
+      <button class="nav-link" id="nav-checkin" onclick="showScreen('scr-checkin')">Family Check-In</button>
+      <button class="nav-link" id="nav-arch" onclick="showScreen('scr-arch')">How ColdCircle Works</button>
+      <button class="demo-toggle" id="demoToggleBtn" onclick="toggleDemoDrawer()">Demo Mode</button>
+    </div>
+  </nav>
+
+  <!-- Collapsible Judge Demo Drawer -->
+  <div class="demo-drawer" id="demoDrawer">
+    <div class="demo-inner">
+      <div class="demo-pills">
+        <button class="demo-pill" onclick="showScreen('scr-landing')">1. Home</button>
+        <button class="demo-pill" onclick="showScreen('scr-auth')">2. Sign In</button>
+        <button class="demo-pill" onclick="showScreen('scr-start')">3. Start Trip</button>
+        <button class="demo-pill" onclick="showScreen('scr-active')">4. Active Dashboard</button>
+        <button class="demo-pill" onclick="showScreen('scr-checkin')">5. Family Check-In</button>
+        <button class="demo-pill" onclick="showScreen('scr-alert')">6. Contact Alert</button>
+        <button class="demo-pill" onclick="showScreen('scr-claim')">7. Responsibility</button>
+        <button class="demo-pill" onclick="showScreen('scr-done')">8. Completed</button>
+        <button class="demo-pill" onclick="showScreen('scr-arch')">9. AWS Architecture</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label style="margin:0;font-size:12px;">C1 Grace (sec):</label>
+        <input type="number" id="graceSec" value="15" style="width:68px;margin:0;padding:5px 8px;font-size:12px;" />
+        <button class="demo-pill" onclick="loadState()">Sync Timers</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- SCREEN 1: HOMEPAGE -->
+    <section id="scr-landing" class="screen active">
+      <div class="hero-grid">
+        <div>
+          <span class="badge badge-CLAIMED_C1">COLDCIRCLE &bull; PAHUNCH GAYE?</span>
+          <h1 class="hero-title">Get home safely this winter.</h1>
+          <p class="hero-sub">A calm, privacy-first winter journey check-in and cold-wave care app for students and families. Set a destination timer, let parents confirm wellness in one tap, and ensure trusted contacts step in automatically if a check-in is missed.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+            <button class="btn-primary" onclick="showScreen('scr-start')">Start Winter Trip</button>
+            <button class="btn-sec" onclick="showScreen('scr-checkin')">I'm Okay</button>
+            <button class="nav-link" onclick="showScreen('scr-auth')">Organizer Sign In &rarr;</button>
+          </div>
+          <div style="font-size:12px;color:var(--text-sec);line-height:1.5;">
+            <strong>Privacy Guarantee:</strong> Location notes are stored only while a check-in is active and are automatically removed once marked safe.
+          </div>
+        </div>
+
+        <!-- Sample Previews Column (Clearly Labeled as Examples) -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-ACTIVE">EXAMPLE ROUTE PREVIEW</span>
+              <span style="font-size:12px;font-weight:700;color:var(--highlight);">Sample Arrival: 10:45 PM</span>
+            </div>
+            <div style="font-size:15px;font-weight:800;margin-top:8px;">Example Trip: Central Station &rarr; Hostel Gate</div>
+            <div id="heroMap"></div>
+            <div style="font-size:12px;color:var(--text-sec);">Sample preview only. Active trip location is cleared once arrival is confirmed.</div>
+          </div>
+
+          <div class="card" style="padding:18px 22px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="badge badge-SAFE">EXAMPLE FAMILY CHECK-IN PREVIEW</span>
+              <span style="font-size:12px;color:var(--text-sec);">One-Tap Wellness</span>
+            </div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Sample Prompt: "Cold night in Chennai (Feels like 14C). Are you warm and okay?"</div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn-primary" style="flex:1;padding:9px 14px;font-size:13px;" onclick="showScreen('scr-checkin')">Try Family Check-In</button>
+              <button class="btn-sec" style="padding:9px 14px;font-size:13px;" onclick="showScreen('scr-arch')">How It Works</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Core Features + Unique Two-Contact Responsibility Showcase -->
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-ACTIVE">FEATURE 01</span>
+          <h3>Winter Journey Check-In</h3>
+          <p style="color:var(--text-sec);font-size:14px;line-height:1.6;">Enter your destination, arrival countdown, location note, and two trusted contacts. Confirm <strong>Reached</strong> upon arrival or tap <strong>Running Late (+15m)</strong> anytime.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-SAFE">FEATURE 02</span>
+          <h3>Family Cold-Wave Check-In</h3>
+          <p style="color:var(--text-sec);font-size:14px;line-height:1.6;">Displays live Open-Meteo temperature, feels-like chill, and cautious cold-weather precautions alongside large, zero-typing <strong>I'm Okay</strong> and <strong>Need Help</strong> buttons.</p>
+        </div>
+        <div class="card" style="border-color:var(--highlight);">
+          <span class="badge badge-CLAIMED_C1">UNIQUE ESCALATION CHAIN</span>
+          <h3>Two-Contact Responsibility</h3>
+          <p style="color:var(--text-sec);font-size:14px;line-height:1.6;">If a check-in is missed, <strong>Contact 1</strong> is alerted first and can tap <strong>I'm On It</strong> to accept responsibility—preventing panic while automatically escalating to <strong>Contact 2</strong> if unclaimed.</p>
+        </div>
+      </div>
+    </section>
+
+        <!-- SCREEN 2: LOGIN & REGISTRATION -->
+    <section id="scr-auth" class="screen">
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-CLAIMED_C1">ORGANIZER ACCESS</span>
+          <h2>Sign In or Register</h2>
+          <p style="color:var(--text-sec);font-size:14px;">Organizers verify their contact details to configure trips and trusted responders. Parents and travellers never need a login to confirm arrival.</p>
+          <label>Full Name</label><input id="authName" placeholder="e.g., Hashraf Ali" />
+          <label>Email or Mobile Number</label><input id="authContact" placeholder="e.g., student@university.edu" />
+          <label>Verification Code (Demo OTP: 123456)</label><input id="authOtp" value="123456" />
+          <button class="btn-primary" style="width:100%;" onclick="completeAuth()">Verify &amp; Continue</button>
+          <div id="authStatus" style="margin-top:12px;color:var(--highlight);font-size:13px;font-weight:700;"></div>
+        </div>
+        <div class="card">
+          <span class="badge badge-SAFE">NO-LOGIN FAMILY ACCESS</span>
+          <h3>Zero Friction for Parents &amp; Travellers</h3>
+          <p style="color:var(--text-sec);font-size:14px;line-height:1.6;">Once a check-in is started, parents and travellers never need passwords or typing. They simply tap <strong>I'm Okay</strong>, <strong>Reached</strong>, or <strong>Running Late (+15m)</strong>.</p>
+          <button class="btn-sec" onclick="showScreen('scr-checkin')">Open Family Check-In Screen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: START WINTER TRIP -->
+    <section id="scr-start" class="screen">
+      <div class="card" style="max-width:680px;margin:0 auto;">
+        <span class="badge badge-CLAIMED_C1">WINTER JOURNEY CHECK-IN</span>
+        <h2>Start Winter Trip</h2>
+        <p style="color:var(--text-sec);font-size:14px;">Your destination note is shared only with your two chosen contacts while this trip is active, and is automatically removed when marked safe.</p>
+        <label>Traveller Name</label><input id="jName" placeholder="e.g., Aarav Sharma" />
+        <label>Destination &amp; Location Note</label><input id="jLoc" placeholder="e.g., Chennai Central -> Hostel Gate" />
+        <label>Expected Arrival Countdown (Minutes — use 1 for live timer, 0 for instant escalation demo)</label><input type="number" id="jMins" value="1" min="0" max="180" />
+        <label>Contact 1 Email (Primary Responder)</label><input id="jC1" placeholder="contact1@example.com" />
+        <label>Contact 2 Email (Backup Escalation)</label><input id="jC2" placeholder="contact2@example.com" />
+        <button class="btn-primary" style="width:100%;" onclick="createSession('JOURNEY')">Start Winter Trip</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: ACTIVE TRIP DASHBOARD -->
+    <section id="scr-active" class="screen">
+      <div class="card" style="margin-bottom:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+          <div>
+            <span class="badge badge-ACTIVE" id="dashStatusBadge">ACTIVE TRIP</span>
+            <h2 style="margin:6px 0 2px;" id="dashDestTitle">Destination Route Map</h2>
+            <div style="font-size:13px;color:var(--text-sec);" id="mapCaption">Start a trip to view destination route &amp; countdown.</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <div class="timer-pill" style="margin:0;font-size:14px;padding:9px 16px;" id="dashMainTimer">NO ACTIVE TIMER</div>
+            <button class="btn-wait" onclick="extendPrimaryTrip()">Running Late (+15m)</button>
+            <button class="btn-primary" onclick="confirmPrimarySafe()">Reached</button>
+          </div>
+        </div>
+        <div id="tripMap"></div>
+      </div>
+      <div id="activeList" class="grid-2"></div>
+    </section>
+
+    <!-- SCREEN 5: FAMILY COLD-WAVE CHECK-IN & SMART HELPERS -->
+    <section id="scr-checkin" class="screen">
+      <div class="card" style="max-width:820px;margin:0 auto 22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <span class="badge badge-SAFE">FAMILY COLD-WAVE CHECK-IN</span>
+          <span style="font-size:12px;color:var(--text-sec);" id="weatherMeta">Loading Open-Meteo weather...</span>
+        </div>
+        <h2 style="margin-top:4px;">Are You Warm &amp; Okay?</h2>
+
+        <!-- Weather & Cautious Guidance Panel -->
+        <div class="grid-2" style="gap:12px;margin-bottom:10px;">
+          <div><label>City or Town</label><input id="cCity" value="Chennai" onchange="loadWeather()" /></div>
+          <div><label>Family Member Group</label><select id="cAge" onchange="loadWeather()"><option>Seniors (60+)</option><option>Children (Under 12)</option><option>Adult (13-59)</option></select></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <label style="margin:0;"><input type="checkbox" id="cDemo" onchange="loadWeather()" style="width:auto;margin-right:6px;" />Simulate Cold-Wave Drop (Demo Data)</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="cLang" onchange="renderWeatherBox()" style="width:auto;margin:0;padding:7px 12px;"><option value="English">English</option><option value="Telugu">Telugu (తెలుగు)</option><option value="Tamil">Tamil (தமிழ்)</option><option value="Hindi">Hindi (हिंदी)</option></select>
+            <button class="btn-sec" style="padding:7px 14px;font-size:13px;" onclick="speakWeather()">Read Aloud</button>
+          </div>
+        </div>
+        <div id="weatherBox" style="background:var(--bg);border-left:4px solid var(--highlight);padding:14px;border-radius:12px;font-size:14px;line-height:1.5;margin-bottom:18px;">Loading weather precautions...</div>
+
+        <!-- Large Senior-Friendly One-Tap Buttons (Minimal Typing) -->
+        <div id="seniorQuickActions" style="margin-bottom:18px;"></div>
+
+        <details style="margin-top:10px;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--highlight);font-size:14px;">Set Up New Family Cold-Wave Check-In</summary>
+          <div style="margin-top:14px;">
+            <label>Parent or Relative Name</label><input id="cName" placeholder="e.g., Lakshmi Devi" />
+            <label>Home Location Note</label><input id="cLoc" value="Chennai" />
+            <label>Check-In Window (Minutes)</label><input type="number" id="cMins" value="15" min="0" max="180" />
+            <label>Contact 1 Email</label><input id="cC1" placeholder="family1@example.com" />
+            <label>Contact 2 Email</label><input id="cC2" placeholder="family2@example.com" />
+            <button class="btn-primary" style="width:100%;" onclick="createSession('FAMILY_COLD')">Create Family Check-In</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- Smart Helpers (Tap-to-Ask + Guarded Bedrock Explainer + 112 Emergency Notice) -->
+      <div class="card" style="max-width:820px;margin:0 auto;">
+        <div class="sos-box">EMERGENCY NOTICE (INDIA): For urgent medical or life-threatening emergencies, Call 112 immediately. ColdCircle app alerts notify trusted contacts only and cannot guarantee emergency dispatch.</div>
+        <div class="grid-2">
+          <div>
+            <h3>Tap-to-Ask Helper (Rule-Based)</h3>
+            <div id="faqButtons" style="display:flex;flex-direction:column;gap:8px;"></div>
+            <div id="faqAnswer" style="margin-top:12px;background:var(--bg);border-left:4px solid var(--highlight);padding:14px;border-radius:10px;font-size:14px;display:none;"></div>
+          </div>
+          <div>
+            <h3>Optional App Guide (Amazon Bedrock)</h3>
+            <label>Ask how ColdCircle works (No medical advice)</label>
+            <input id="aiQuestion" placeholder="e.g., How does Contact 2 escalation work?" />
+            <button class="btn-sec" onclick="askGuide()">Explain Feature</button>
+            <div id="aiAnswer" style="margin-top:12px;background:var(--bg);border-left:4px solid var(--highlight);padding:14px;border-radius:10px;font-size:14px;display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- SCREEN 6: TRUSTED CONTACT ALERT -->
+    <section id="scr-alert" class="screen">
+      <div class="card">
+        <span class="badge badge-ESCALATED_C1">TRUSTED CONTACT ALERT</span>
+        <h2>Unanswered Check-Ins &amp; Escalations</h2>
+        <p style="color:var(--text-sec);font-size:14px;">If a traveller does not respond before arrival time, Contact 1 receives the alert first. If Contact 1 does not accept within the grace window, Contact 2 is alerted automatically.</p>
+        <div id="alertCards" class="grid-2" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: CONTACT RESPONSIBILITY CONFIRMATION -->
+    <section id="scr-claim" class="screen">
+      <div class="card">
+        <span class="badge badge-CLAIMED_C1">CONTACT RESPONSIBILITY CONFIRMATION</span>
+        <h2>Guardian Acknowledgement ("I'm On It")</h2>
+        <p style="color:var(--text-sec);font-size:14px;">Shows which trusted contact accepted responsibility for checking on the traveller, preventing duplicate alerts.</p>
+        <div id="claimCards" class="grid-2" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: TRIP COMPLETED -->
+    <section id="scr-done" class="screen">
+      <div class="card">
+        <span class="badge badge-SAFE">TRIP COMPLETED</span>
+        <h2>Confirmed Safe Arrivals</h2>
+        <p style="color:var(--text-sec);font-size:14px;">Completed check-ins are archived here with active location notes automatically removed.</p>
+        <div id="doneCards" class="grid-2" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 9: HOW COLDCIRCLE WORKS (AWS ARCHITECTURE PAGE) -->
+    <section id="scr-arch" class="screen">
+      <div class="card" style="margin-bottom:22px;">
+        <span class="badge badge-CLAIMED_C1">HOW COLDCIRCLE WORKS</span>
+        <h2>System Architecture &amp; Honest AWS Stack Breakdown</h2>
+        <p style="color:var(--text-sec);font-size:14px;line-height:1.6;">
+          ColdCircle uses deterministic timers and state-machine rules—never generative AI—to decide when alerts trigger. Below is how our application components and AWS services work together, clearly distinguishing live cloud APIs from local emulation.
+        </p>
+        <div class="grid-2" style="margin-top:16px;">
+          <div>
+            <h3>Flow A: Normal Arrival Confirmation</h3>
+            <div class="flow-step"><strong>1. Trip Started:</strong> Traveller enters destination, ETA, and 2 contacts. Session stored in <strong>Amazon DynamoDB</strong> (<code>ColdCircleCheckIns</code>).</div>
+            <div class="flow-step"><strong>2. Live Countdown:</strong> Client dashboard displays remaining minutes and route map while <strong>AWS Step Functions</strong> waits for the deadline.</div>
+            <div class="flow-step"><strong>3. Safe Confirmation:</strong> Traveller or parent taps <strong>Reached</strong> or <strong>I'm Okay</strong>. Status updates to <code>SAFE</code> and location note is purged.</div>
+          </div>
+          <div>
+            <h3>Flow B: Contact 1 to Contact 2 Escalation</h3>
+            <div class="flow-step"><strong>1. Missed Deadline:</strong> Arrival time passes without reply. State transitions to <code>ESCALATED_C1</code> and <strong>Amazon SNS</strong> notifies Contact 1.</div>
+            <div class="flow-step"><strong>2. Responsibility Claim:</strong> If Contact 1 taps <strong>I'm On It</strong>, status becomes <code>CLAIMED_C1</code> and clearly displays who accepted responsibility.</div>
+            <div class="flow-step"><strong>3. Backup Escalation:</strong> If unclaimed after the grace period, Step Functions advances to <code>ESCALATED_C2</code> and alerts Contact 2.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Services Used &amp; Environment Transparency</h3>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="flow-step"><strong>Core App &amp; Weather:</strong> Python backend + responsive HTML/CSS/JS frontend, using live <strong>Open-Meteo</strong> API for temperature and feels-like chill (with offline fallback).</div>
+          <div class="flow-step"><strong>AWS Services (boto3 + SAM):</strong> Amazon DynamoDB, AWS Step Functions (<code>template.yaml</code>), Amazon SNS, and optional Amazon Bedrock Runtime (<code>Converse</code> API).</div>
+          <div class="flow-step"><strong>Local Emulation &amp; Limits:</strong> Runs locally via <strong>LocalStack</strong> (<code>localhost:4566</code>) or local JSON persistence fallback without billing credentials. Real AWS deployments are subject to AWS Free Tier limits and regional pricing.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com"></script>
+  <script src="app.js"></script>
+</body>
+</html>

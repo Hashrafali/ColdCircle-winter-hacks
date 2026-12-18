@@ -9,14 +9,15 @@
     "weather_summary": "",
     "contact1_email": "friend1@gmail.com",
     "contact2_email": "friend2@gmail.com",
-    "status": "ESCALATED_C1",
+    "status": "ESCALATED_C2",
     "created_at": "2026-12-17T22:46:44.151412",
     "due_at": "2026-12-17T22:46:44.151412",
     "escalated_c1_at": "2026-12-17T22:48:45.630362",
     "claimed_by": "",
     "audit_log": [
       "[22:46:44] Check-in created (JOURNEY). Due at 10:46 PM.",
-      "[22:48:45] ALERT: Aarav missed check-in! Last location: NH-44Toll (10:46 PM, 17 Dec). Contact 1 (friend1@gmail.com) emailed."
+      "[22:48:45] ALERT: Aarav missed check-in! Last location: NH-44Toll (10:46 PM, 17 Dec). Contact 1 (friend1@gmail.com) emailed.",
+      "[21:07:55] ESCALATED TO CONTACT 2: Contact 1 did not claim in time. Alerting Contact 2 (friend2@gmail.com) for Aarav! Last location: NH-44Toll."
     ]
   },
   "A3113646": {
@@ -29,14 +30,57 @@
     "weather_summary": "",
     "contact1_email": "friend1@gmail.com",
     "contact2_email": "friend2@gmail.com",
-    "status": "ESCALATED_C1",
+    "status": "ESCALATED_C2",
     "created_at": "2026-12-17T22:47:08.120093",
     "due_at": "2026-12-17T22:47:08.120093",
     "escalated_c1_at": "2026-12-17T22:47:56.874433",
     "claimed_by": "",
     "audit_log": [
       "[22:47:08] Check-in created (JOURNEY). Due at 10:47 PM.",
-      "[22:47:56] ALERT: Aarav missed check-in! Last location: NH-44Toll (10:47 PM, 17 Dec). Contact 1 (friend1@gmail.com) emailed."
+      "[22:47:56] ALERT: Aarav missed check-in! Last location: NH-44Toll (10:47 PM, 17 Dec). Contact 1 (friend1@gmail.com) emailed.",
+      "[21:07:06] ESCALATED TO CONTACT 2: Contact 1 did not claim in time. Alerting Contact 2 (friend2@gmail.com) for Aarav! Last location: NH-44Toll."
+    ]
+  },
+  "CC79871D": {
+    "checkin_id": "CC79871D",
+    "checkin_type": "FAMILY_COLD",
+    "person_name": "Test Parent",
+    "location_note": "Home",
+    "location_recorded_at": "08:48 PM, 18 Dec",
+    "age_group": "Adult (13-59)",
+    "weather_summary": "",
+    "contact1_email": "c1@test.com",
+    "contact2_email": "c2@test.com",
+    "status": "ESCALATED_C2",
+    "created_at": "2026-12-18T20:48:42.578871",
+    "due_at": "2026-12-18T20:58:42.578871",
+    "escalated_c1_at": "2026-12-18T21:06:17.212208",
+    "claimed_by": "",
+    "audit_log": [
+      "[20:48:42] Check-in created (FAMILY_COLD). Due at 08:58 PM.",
+      "[21:06:17] MISSED CHECK-IN: Test Parent did not reply by 08:58 PM. Last location: Home (08:48 PM, 18 Dec). Contact 1 (c1@test.com) alerted.",
+      "[21:20:54] ESCALATED TO CONTACT 2: Contact 1 did not claim in time. Alerting Contact 2 (c2@test.com) for Test Parent! Last location: Home."
+    ]
+  },
+  "C722D23A": {
+    "checkin_id": "C722D23A",
+    "checkin_type": "FAMILY_COLD",
+    "person_name": "Test Parent",
+    "location_note": "Home",
+    "location_recorded_at": "08:50 PM, 18 Dec",
+    "age_group": "Adult (13-59)",
+    "weather_summary": "",
+    "contact1_email": "c1@test.com",
+    "contact2_email": "c2@test.com",
+    "status": "ESCALATED_C2",
+    "created_at": "2026-12-18T20:50:59.867413",
+    "due_at": "2026-12-18T21:00:59.867413",
+    "escalated_c1_at": "2026-12-18T21:05:28.003416",
+    "claimed_by": "",
+    "audit_log": [
+      "[20:50:59] Check-in created (FAMILY_COLD). Due at 09:00 PM.",
+      "[21:05:28] MISSED CHECK-IN: Test Parent did not reply by 09:00 PM. Last location: Home (08:50 PM, 18 Dec). Contact 1 (c1@test.com) alerted.",
+      "[21:20:05] ESCALATED TO CONTACT 2: Contact 1 did not claim in time. Alerting Contact 2 (c2@test.com) for Test Parent! Last location: Home."
     ]
   }
 }
